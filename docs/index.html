@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where's Megha? 🎅🎂</title>
+  <meta name="theme-color" content="#ffd6e0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="loading">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="confetti" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="balloons" aria-hidden="true">🎈<span>🎂</span>🎈</div>
+      <h1>Where's <span class="name">Megha</span>?</h1>
+      <p class="tag">🎅 SantaCon birthday party · San Francisco 🎁</p>
+    </header>
+
+    <!-- Before 3pm -->
+    <section class="card" id="view-before" hidden>
+      <div class="zz" aria-hidden="true">😴<span>z</span><span>z</span><span>Z</span></div>
+      <h2>Santa's taking a nap…</h2>
+      <p>The party tracker wakes up on <strong>Dec 12 at 3:00 PM PT</strong>.</p>
+      <div class="countdown" id="countdown" aria-live="off">--:--:--</div>
+    </section>
+
+    <!-- During party -->
+    <section id="view-awake" hidden>
+      <div class="card">
+        <p class="label">Megha is currently at</p>
+        <h2 class="place" id="place">Waiting for the first stop…</h2>
+        <p class="meta" id="meta"></p>
+        <a class="maps" id="maps" target="_blank" rel="noopener" hidden>📍 Open in Maps</a>
+      </div>
+
+      <div class="card small" id="trail-card" hidden>
+        <p class="label">Earlier stops</p>
+        <ol id="trail"></ol>
+      </div>
+
+      <details class="card small" id="update-card">
+        <summary>🔑 Update the location</summary>
+        <form id="update-form" autocomplete="off">
+          <label>Where is the party now?
+            <input id="in-place" type="text" maxlength="120" placeholder="e.g. Rooftop Bar, 5th Floor" required>
+          </label>
+          <label>Password
+            <input id="in-pass" type="password" autocomplete="off" required>
+          </label>
+          <button type="button" id="btn-geo" class="ghost">📡 Add my current location (optional)</button>
+          <p class="meta" id="geo-status"></p>
+          <button type="submit" id="btn-save">🎁 Update</button>
+          <p class="msg" id="msg" role="status"></p>
+        </form>
+      </details>
+    </section>
+
+    <!-- After 11pm -->
+    <section class="card" id="view-after" hidden>
+      <div class="zz" aria-hidden="true">🌙</div>
+      <h2>Party's over!</h2>
+      <p>Thanks for celebrating with Megha. Santa's gone back to sleep. 🎅💤</p>
+    </section>
+
+    <section class="card" id="view-error" hidden>
+      <h2>Can't reach the sleigh 🦌</h2>
+      <p>Check your connection, we'll keep trying.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

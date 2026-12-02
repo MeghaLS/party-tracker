@@ -1,0 +1,12 @@
+name = "party-tracker"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Set to your GitHub Pages origin (no trailing slash), e.g. https://<user>.github.io
+[vars]
+ALLOWED_ORIGIN = "https://meghals.github.io"
+
+# After `npx wrangler kv namespace create PARTY_KV`, paste the id below.
+[[kv_namespaces]]
+binding = "PARTY_KV"
+id = "f58b1f67ceaa4d33a13fe4b7204421f0"

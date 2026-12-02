@@ -1,0 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap");
+
+:root {
+  --pink: #ffd6e0;
+  --pink-deep: #ff7a9c;
+  --red: #e63950;
+  --mint: #cfeedd;
+  --green: #2e9e6a;
+  --butter: #fff4c7;
+  --cream: #fffaf3;
+  --ink: #4a2c3a;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: "Fredoka", "Avenir Next", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, #fff 0 3px, transparent 4px) 0 0 / 60px 60px,
+    radial-gradient(circle at 70% 60%, #fff 0 2px, transparent 3px) 0 0 / 80px 80px,
+    linear-gradient(180deg, var(--pink) 0%, #ffe9ef 55%, var(--mint) 100%) fixed;
+  overflow-x: hidden;
+}
+
+.wrap {
+  position: relative; z-index: 2;
+  max-width: 480px; margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+
+/* ---- header ---- */
+.hero { text-align: center; margin-bottom: 18px; }
+.balloons { font-size: 2.4rem; letter-spacing: .5rem; animation: bob 3s ease-in-out infinite; }
+.balloons span { font-size: 3rem; }
+h1 { margin: 4px 0 2px; font-size: 2.5rem; font-weight: 700; color: var(--red); line-height: 1.1; }
+h1 .name { color: var(--pink-deep); }
+.tag { margin: 4px 0 0; font-weight: 500; }
+
+/* ---- cards ---- */
+.card {
+  background: var(--cream);
+  border-radius: 28px;
+  padding: 22px 20px;
+  margin-bottom: 14px;
+  text-align: center;
+  border: 4px dotted var(--pink-deep);
+  box-shadow: 0 6px 0 rgba(230, 57, 80, .15);
+}
+.card.small { text-align: left; padding: 14px 18px; border-style: solid; border-color: var(--mint); }
+.card h2 { margin: 6px 0 8px; font-size: 1.6rem; font-weight: 600; }
+.label { margin: 0; font-size: .85rem; font-weight: 600; color: var(--green); }
+.place { font-size: 2.1rem !important; color: var(--red); word-break: break-word; font-weight: 700 !important; }
+.meta { margin: 4px 0; font-size: .9rem; opacity: .7; min-height: 1em; }
+
+.maps {
+  display: inline-block; margin-top: 10px; padding: 10px 20px;
+  border-radius: 999px; background: var(--green); color: #fff;
+  text-decoration: none; font-weight: 600;
+}
+
+.countdown { font-variant-numeric: tabular-nums; font-size: 2.4rem; font-weight: 700; color: var(--red); margin-top: 10px; }
+
+.zz { font-size: 3.4rem; }
+.zz span { display: inline-block; color: var(--pink-deep); font-weight: 700; font-size: 1.4rem; animation: float 2.4s ease-in infinite; }
+.zz span:nth-child(2) { animation-delay: .5s; }
+.zz span:nth-child(3) { animation-delay: 1s; }
+
+ol { margin: 8px 0 0; padding-left: 22px; }
+li { margin: 4px 0; }
+li small { opacity: .6; }
+
+/* ---- form ---- */
+summary { cursor: pointer; font-weight: 600; color: var(--green); }
+form { display: grid; gap: 12px; margin-top: 12px; }
+label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+input {
+  font: inherit; padding: 12px 14px; border-radius: 16px;
+  border: 3px solid var(--pink); background: #fff;
+}
+input:focus { outline: none; border-color: var(--pink-deep); }
+button {
+  font: inherit; font-weight: 600; padding: 13px; border-radius: 999px; border: 0;
+  background: var(--red); color: #fff; cursor: pointer;
+  box-shadow: 0 4px 0 #b52a3d;
+}
+button:active { transform: translateY(2px); box-shadow: 0 2px 0 #b52a3d; }
+button.ghost { background: var(--butter); color: var(--ink); box-shadow: none; }
+button:disabled { opacity: .6; cursor: wait; }
+.msg { margin: 0; font-weight: 600; min-height: 1.2em; }
+.msg.err { color: var(--red); }
+.msg.ok { color: var(--green); }
+
+[hidden] { display: none !important; }
+
+/* ---- falling snow + confetti ---- */
+.snow, .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.flake { position: absolute; top: -14px; color: #fff; text-shadow: 0 0 4px rgba(255, 122, 156, .5); opacity: .95; animation: fall linear infinite; }
+.bit { position: absolute; top: -14px; width: 8px; height: 14px; border-radius: 4px; animation: fall linear infinite, spin 2s linear infinite; }
+
+@keyframes fall { to { transform: translateY(105vh); } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@keyframes float { from { opacity: 0; transform: translate(0, 0); } 30% { opacity: 1; } to { opacity: 0; transform: translate(10px, -26px); } }
+
+body[data-phase="sleeping-before"] .confetti,
+body[data-phase="sleeping-after"] .confetti { display: none; }
+body[data-phase="sleeping-after"] .balloons { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .snow, .confetti { display: none; }
+  .balloons, .zz span { animation: none; }
+  .zz span { opacity: 1; }
+}
