@@ -26,20 +26,20 @@ body[data-phase="sleeping-after"] {
 html, body { margin: 0; min-height: 100%; }
 
 body {
-  font-family: "Work Sans", system-ui, sans-serif;
+  font-family: "Nunito", system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.45;
   color: var(--ink);
   background: var(--paper);
 }
 
-h1, h2 { font-family: "Alfa Slab One", Georgia, serif; font-weight: 400; margin: 0; }
-h3 { font-family: "Work Sans", sans-serif; font-weight: 700; font-size: 1.1rem; margin: 0; }
+h1, h2 { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; margin: 0; }
+h3 { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 1.1rem; margin: 0; }
 
 .wrap { max-width: 460px; margin: 0 auto; padding: 28px 20px 56px; }
 
 .masthead { margin-bottom: 18px; }
-h1 { font-size: 2.5rem; line-height: 1.05; }
+h1 { font-size: 2.9rem; line-height: 1; letter-spacing: .01em; }
 .tag { margin: 6px 0 0; font-weight: 600; }
 
 /* ---------- cartoon panel ---------- */
@@ -79,7 +79,7 @@ body[data-phase="sleeping-after"] .balloon { animation-duration: 9s; }
 .caption .meta { opacity: .85; }
 
 .countdown {
-  font-family: "Alfa Slab One", serif; font-size: 2.3rem; line-height: 1.2;
+  font-family: "Lilita One", system-ui, sans-serif; font-size: 2.3rem; line-height: 1.2;
   font-variant-numeric: tabular-nums; color: var(--mustard); margin-top: 8px;
 }
 
@@ -123,7 +123,7 @@ body[data-phase="sleeping-after"] .balloon { animation-duration: 9s; }
 }
 
 .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.sheet-head h3 { font-family: "Alfa Slab One", serif; font-weight: 400; font-size: 1.5rem; }
+.sheet-head h3 { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; font-size: 1.5rem; }
 .close {
   display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
   background: var(--paper); color: var(--ink); border-radius: 50%;
