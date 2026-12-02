@@ -3,70 +3,157 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Where's Megha? 🎅🎂</title>
-  <meta name="theme-color" content="#ffd6e0">
+  <title>Where's Megha?</title>
+  <meta name="theme-color" content="#ffe4e9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-phase="loading">
+  <svg class="bunting" viewBox="0 0 600 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <path d="M-4 8 Q150 52 300 8 T604 8" fill="none" stroke="#4a1f2e" stroke-width="2.5"/>
+    <g stroke="#4a1f2e" stroke-width="2" stroke-linejoin="round">
+      <polygon points="31,18 59,21 45,48" fill="#d43a4b"/>
+      <polygon points="91,26 119,29 105,56" fill="#fffdfa"/>
+      <polygon points="136,28 164,28 150,57" fill="#2f6f55"/>
+      <polygon points="181,29 209,26 195,55" fill="#ff8fab"/>
+      <polygon points="241,21 269,18 255,46" fill="#f4b942"/>
+      <polygon points="331,18 359,21 345,48" fill="#2f6f55"/>
+      <polygon points="391,26 419,29 405,56" fill="#d43a4b"/>
+      <polygon points="436,28 464,28 450,57" fill="#fffdfa"/>
+      <polygon points="481,29 509,26 495,55" fill="#f4b942"/>
+      <polygon points="541,21 569,18 555,46" fill="#ff8fab"/>
+    </g>
+  </svg>
+
   <div class="snow" aria-hidden="true"></div>
-  <div class="confetti" aria-hidden="true"></div>
 
   <main class="wrap">
     <header class="hero">
-      <div class="balloons" aria-hidden="true">🎈<span>🎂</span>🎈</div>
-      <h1>Where's <span class="name">Megha</span>?</h1>
-      <p class="tag">🎅 SantaCon birthday party · San Francisco 🎁</p>
+      <h1>Where's Megha?</h1>
+      <p class="tag">SantaCon birthday party, San Francisco</p>
     </header>
 
-    <!-- Before 3pm -->
-    <section class="card" id="view-before" hidden>
-      <div class="zz" aria-hidden="true">😴<span>z</span><span>z</span><span>Z</span></div>
-      <h2>Santa's taking a nap…</h2>
-      <p>The party tracker wakes up on <strong>Dec 12 at 3:00 PM PT</strong>.</p>
-      <div class="countdown" id="countdown" aria-live="off">--:--:--</div>
-    </section>
+    <section class="scene">
+      <div class="bubble" aria-live="polite">
+        <div id="view-before" hidden>
+          <h2>Santa's napping</h2>
+          <p>Wakes up Dec 12 at 3:00 PM PT</p>
+          <div class="countdown" id="countdown" aria-live="off">--:--:--</div>
+        </div>
 
-    <!-- During party -->
-    <section id="view-awake" hidden>
-      <div class="card">
-        <p class="label">Megha is currently at</p>
-        <h2 class="place" id="place">Waiting for the first stop…</h2>
-        <p class="meta" id="meta"></p>
-        <a class="maps" id="maps" target="_blank" rel="noopener" hidden>📍 Open in Maps</a>
+        <div id="view-awake" hidden>
+          <p class="label">Megha is at</p>
+          <h2 class="place" id="place">No stop yet</h2>
+          <p class="meta" id="meta"></p>
+          <a class="maps" id="maps" target="_blank" rel="noopener" hidden>Open in Maps</a>
+        </div>
+
+        <div id="view-after" hidden>
+          <h2>Party's over</h2>
+          <p>Thanks for celebrating with Megha. Santa's gone back to sleep.</p>
+        </div>
+
+        <div id="view-error" hidden>
+          <h2>Can't reach the server</h2>
+          <p>Check your connection. Retrying every few seconds.</p>
+        </div>
       </div>
 
-      <div class="card small" id="trail-card" hidden>
-        <p class="label">Earlier stops</p>
+      <svg class="santa" viewBox="0 0 330 260" role="img" aria-label="A cartoon Santa holding a pink balloon, next to a birthday cake">
+        <!-- balloon (swings from the hand) -->
+        <g class="balloon">
+          <path d="M72 146 Q48 120 58 90" fill="none" stroke="#4a1f2e" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="58" cy="52" rx="27" ry="33" fill="#ff8fab" stroke="#4a1f2e" stroke-width="3"/>
+          <ellipse cx="48" cy="40" rx="6" ry="10" fill="#fffdfa" opacity=".75" transform="rotate(20 48 40)"/>
+          <polygon points="58,85 52,94 64,94" fill="#ff8fab" stroke="#4a1f2e" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+
+        <!-- cake -->
+        <g class="cake">
+          <ellipse cx="275" cy="251" rx="36" ry="5" fill="#4a1f2e" opacity=".15"/>
+          <rect x="248" y="222" width="54" height="28" rx="7" fill="#ff8fab" stroke="#4a1f2e" stroke-width="3"/>
+          <path d="M248 228 Q248 217 259 218 Q263 213 270 218 Q278 211 286 218 Q302 216 302 228 Q296 235 292 228 Q288 237 282 228 Q276 237 270 228 Q264 237 258 228 Q252 235 248 228Z" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="273" y="199" width="6" height="19" rx="2" fill="#2f6f55" stroke="#4a1f2e" stroke-width="2.5"/>
+          <path class="flame" d="M276 185 Q282 192 276 199 Q270 192 276 185Z" fill="#f4b942" stroke="#4a1f2e" stroke-width="2.5" stroke-linejoin="round"/>
+        </g>
+
+        <g transform="translate(40 0)">
+          <!-- body -->
+          <path d="M58 262 C58 192 84 168 120 168 C156 168 182 192 182 262 Z" fill="#d43a4b" stroke="#4a1f2e" stroke-width="3"/>
+          <path d="M112 170 L112 262 M128 170 L128 262" stroke="#fffdfa" stroke-width="0"/>
+          <rect x="105" y="172" width="30" height="90" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3"/>
+          <rect x="58" y="216" width="124" height="15" fill="#4a1f2e"/>
+          <rect x="107" y="212" width="26" height="23" rx="5" fill="#f4b942" stroke="#4a1f2e" stroke-width="3"/>
+          <rect x="114" y="219" width="12" height="9" rx="2" fill="#4a1f2e"/>
+
+          <!-- arms -->
+          <path d="M72 194 L34 148" stroke="#4a1f2e" stroke-width="22" stroke-linecap="round"/>
+          <path d="M72 194 L34 148" stroke="#d43a4b" stroke-width="16" stroke-linecap="round"/>
+          <circle cx="32" cy="146" r="10" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3"/>
+          <path d="M168 194 L186 226" stroke="#4a1f2e" stroke-width="22" stroke-linecap="round"/>
+          <path d="M168 194 L186 226" stroke="#d43a4b" stroke-width="16" stroke-linecap="round"/>
+          <circle cx="188" cy="230" r="10" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3"/>
+
+          <!-- head -->
+          <circle cx="120" cy="110" r="46" fill="#ffd9c2" stroke="#4a1f2e" stroke-width="3"/>
+          <circle cx="94" cy="122" r="8" fill="#ff8fab" opacity=".7"/>
+          <circle cx="146" cy="122" r="8" fill="#ff8fab" opacity=".7"/>
+
+          <!-- beard -->
+          <path d="M75 112 C68 164 94 186 120 186 C146 186 172 164 165 112 C150 126 136 124 120 124 C104 124 90 126 75 112Z" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M96 128 C96 118 114 118 120 128 C126 118 144 118 144 128 C144 138 128 138 120 132 C112 138 96 138 96 128Z" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="120" cy="118" r="7" fill="#ff8fab" stroke="#4a1f2e" stroke-width="3"/>
+          <path d="M112 146 Q120 158 128 146 Z" fill="#d43a4b" stroke="#4a1f2e" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <!-- eyes -->
+          <g class="eyes-open">
+            <circle cx="104" cy="104" r="5" fill="#4a1f2e"/>
+            <circle cx="136" cy="104" r="5" fill="#4a1f2e"/>
+            <circle cx="105.8" cy="102" r="1.6" fill="#fffdfa"/>
+            <circle cx="137.8" cy="102" r="1.6" fill="#fffdfa"/>
+          </g>
+          <g class="eyes-closed" fill="none" stroke="#4a1f2e" stroke-width="3" stroke-linecap="round">
+            <path d="M97 104 Q104 111 111 104"/>
+            <path d="M129 104 Q136 111 143 104"/>
+          </g>
+
+          <!-- hat -->
+          <path d="M72 84 C70 44 104 22 140 26 C164 29 178 46 186 68 L170 84 Z" fill="#d43a4b" stroke="#4a1f2e" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="66" y="76" width="108" height="24" rx="12" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3"/>
+          <circle cx="188" cy="72" r="11" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3"/>
+        </g>
+
+        <!-- Zzz, only while asleep -->
+        <g class="zzz" font-family="Chewy, sans-serif" fill="#4a1f2e">
+          <text x="236" y="46" font-size="20">z</text>
+          <text x="252" y="26" font-size="28">Z</text>
+        </g>
+      </svg>
+    </section>
+
+    <section id="awake-extras" hidden>
+      <div id="trail-card" class="trail" hidden>
+        <h3>Earlier stops</h3>
         <ol id="trail"></ol>
       </div>
 
-      <details class="card small" id="update-card">
-        <summary>🔑 Update the location</summary>
+      <details class="update" id="update-card">
+        <summary>Update location</summary>
         <form id="update-form" autocomplete="off">
           <label>Where is the party now?
-            <input id="in-place" type="text" maxlength="120" placeholder="e.g. Rooftop Bar, 5th Floor" required>
+            <input id="in-place" type="text" maxlength="120" placeholder="Rooftop bar, 5th floor" required>
           </label>
           <label>Password
             <input id="in-pass" type="password" autocomplete="off" required>
           </label>
-          <button type="button" id="btn-geo" class="ghost">📡 Add my current location (optional)</button>
+          <button type="button" id="btn-geo" class="ghost">Add my GPS pin (optional)</button>
           <p class="meta" id="geo-status"></p>
-          <button type="submit" id="btn-save">🎁 Update</button>
+          <button type="submit" id="btn-save">Update</button>
           <p class="msg" id="msg" role="status"></p>
         </form>
       </details>
-    </section>
-
-    <!-- After 11pm -->
-    <section class="card" id="view-after" hidden>
-      <div class="zz" aria-hidden="true">🌙</div>
-      <h2>Party's over!</h2>
-      <p>Thanks for celebrating with Megha. Santa's gone back to sleep. 🎅💤</p>
-    </section>
-
-    <section class="card" id="view-error" hidden>
-      <h2>Can't reach the sleigh 🦌</h2>
-      <p>Check your connection, we'll keep trying.</p>
     </section>
   </main>
 

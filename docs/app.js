@@ -16,26 +16,16 @@ let geo = null;        // {lat, lng} if the user opted in
 // ---------- decoration ----------
 (function decorate() {
   const snow = document.querySelector(".snow");
-  const conf = document.querySelector(".confetti");
-  const colors = ["#d62839", "#ffc857", "#1b7a4b", "#ffffff", "#ff7aa2"];
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 28; i++) {
     const f = document.createElement("span");
     f.className = "flake";
-    f.textContent = "❄";
+    const size = 4 + Math.random() * 7;
+    f.style.width = f.style.height = size + "px";
     f.style.left = Math.random() * 100 + "%";
-    f.style.fontSize = 8 + Math.random() * 14 + "px";
-    f.style.animationDuration = 8 + Math.random() * 10 + "s";
-    f.style.animationDelay = -Math.random() * 18 + "s";
+    f.style.opacity = 0.6 + Math.random() * 0.4;
+    f.style.animationDuration = 9 + Math.random() * 11 + "s";
+    f.style.animationDelay = -Math.random() * 20 + "s";
     snow.appendChild(f);
-  }
-  for (let i = 0; i < 24; i++) {
-    const b = document.createElement("span");
-    b.className = "bit";
-    b.style.left = Math.random() * 100 + "%";
-    b.style.background = colors[i % colors.length];
-    b.style.animationDuration = 6 + Math.random() * 6 + "s, " + (1 + Math.random() * 2) + "s";
-    b.style.animationDelay = -Math.random() * 12 + "s, 0s";
-    conf.appendChild(b);
   }
 })();
 
@@ -44,6 +34,7 @@ function show(view) {
   for (const id of ["before", "awake", "after", "error"]) {
     $("view-" + id).hidden = id !== view;
   }
+  $("awake-extras").hidden = view !== "awake";
 }
 
 function fmtTime(ms) {
@@ -69,8 +60,8 @@ function render() {
   } else {
     show("awake");
     const loc = state.location;
-    $("place").textContent = loc ? loc.place : "Waiting for the first stop…";
-    $("meta").textContent = loc ? "Updated " + fmtTime(loc.updatedAt) : "Check back soon!";
+    $("place").textContent = loc ? loc.place : "No stop yet";
+    $("meta").textContent = loc ? "Updated " + fmtTime(loc.updatedAt) : "Check back soon.";
     const url = loc && mapsUrl(loc);
     $("maps").hidden = !url;
     if (url) $("maps").href = url;
@@ -132,15 +123,15 @@ $("in-pass").value = sessionStorage.getItem("pp") || "";
 $("btn-geo").addEventListener("click", () => {
   const status = $("geo-status");
   if (!navigator.geolocation) { status.textContent = "Location isn't available on this device."; return; }
-  status.textContent = "Asking for your location…";
+  status.textContent = "Asking for your location...";
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       geo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      status.textContent = "📍 Pin added. It will be sent with your update.";
+      status.textContent = "GPS pin added. It will be sent with your update.";
     },
     () => {
       geo = null;
-      status.textContent = "No location shared. That's fine, just type the place.";
+      status.textContent = "No location shared. Type the place name instead.";
     },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
   );
@@ -150,7 +141,7 @@ $("update-form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const btn = $("btn-save");
   btn.disabled = true;
-  setMsg("Sending…");
+  setMsg("Updating...");
   const password = $("in-pass").value;
   try {
     const q = NOW_OVERRIDE ? "?now=" + encodeURIComponent(NOW_OVERRIDE) : "";
@@ -161,7 +152,7 @@ $("update-form").addEventListener("submit", async (ev) => {
     });
     if (res.ok) {
       sessionStorage.setItem("pp", password);
-      setMsg("Updated! 🎉", "ok");
+      setMsg("Updated.", "ok");
       $("in-place").value = "";
       geo = null;
       $("geo-status").textContent = "";
@@ -172,12 +163,12 @@ $("update-form").addEventListener("submit", async (ev) => {
       setMsg("The tracker is asleep right now.", "err");
       await refresh();
     } else if (res.status === 429) {
-      setMsg("Too many wrong tries. Wait a few minutes.", "err");
+      setMsg("Too many wrong tries. Wait a few minutes, then try again.", "err");
     } else {
-      setMsg("Something went wrong. Try again.", "err");
+      setMsg("Couldn't update. Try again.", "err");
     }
   } catch {
-    setMsg("Network error. Try again.", "err");
+    setMsg("No connection. Check your network and try again.", "err");
   } finally {
     btn.disabled = false;
   }
