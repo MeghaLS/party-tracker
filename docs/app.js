@@ -14,20 +14,6 @@ let skew = 0;          // serverNow - clientNow, so countdown follows the server
 let geo = null;        // {lat, lng} if the user opted in
 
 // ---------- decoration ----------
-(function decorate() {
-  const snow = document.querySelector(".snow");
-  for (let i = 0; i < 28; i++) {
-    const f = document.createElement("span");
-    f.className = "flake";
-    const size = 4 + Math.random() * 7;
-    f.style.width = f.style.height = size + "px";
-    f.style.left = Math.random() * 100 + "%";
-    f.style.opacity = 0.6 + Math.random() * 0.4;
-    f.style.animationDuration = 9 + Math.random() * 11 + "s";
-    f.style.animationDelay = -Math.random() * 20 + "s";
-    snow.appendChild(f);
-  }
-})();
 
 // ---------- rendering ----------
 function show(view) {
@@ -48,6 +34,50 @@ function mapsUrl(loc) {
   return null;
 }
 
+// ---------- map ----------
+// Small flat Santa face (hat, beard, party balloon) on a navy pin.
+const SANTA_PIN = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 62" width="52" height="62" aria-hidden="true">
+  <path d="M26 60 C26 60 8 40 8 24 A18 18 0 0 1 44 24 C44 40 26 60 26 60Z" fill="#14213d"/>
+  <path d="M13 24 C10 36 14 43 18 45 L34 45 C38 43 42 36 39 24Z" fill="#6b3a2a"/>
+  <circle cx="26" cy="27" r="12" fill="#f6c9a8"/>
+  <path d="M25 33 Q26 35 27 33" fill="none" stroke="#e63946" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M14 22 C14 11 23 7 31 9 C35 10 37 14 39 19 L36 23 L14 23Z" fill="#e63946"/>
+  <rect x="13" y="19" width="26" height="6" rx="3" fill="#fbfcfa"/>
+  <circle cx="39.5" cy="18.5" r="3.2" fill="#fbfcfa"/>
+  <circle cx="21.5" cy="28" r="1.5" fill="#14213d"/>
+  <circle cx="30.5" cy="28" r="1.5" fill="#14213d"/>
+  <circle cx="26" cy="30.5" r="2" fill="#f4a3a8"/>
+  <ellipse cx="9" cy="13" rx="5.5" ry="6.5" fill="#f4a3a8"/>
+</svg>`;
+
+let map = null;
+let pin = null;
+
+function updateMap(loc) {
+  const wrap = $("map-wrap");
+  const hasPoint = loc && loc.lat != null && loc.lng != null && typeof L !== "undefined";
+  wrap.hidden = !hasPoint;
+  if (!hasPoint) return;
+
+  const at = [loc.lat, loc.lng];
+  if (!map) {
+    map = L.map("map", { scrollWheelZoom: false, zoomControl: true }).setView(at, 16);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors",
+    }).addTo(map);
+    pin = L.marker(at, {
+      icon: L.divIcon({ html: SANTA_PIN, className: "santa-pin", iconSize: [52, 62], iconAnchor: [26, 60] }),
+      keyboard: false,
+    }).addTo(map);
+  } else {
+    pin.setLatLng(at);
+    map.setView(at, map.getZoom());
+  }
+  map.invalidateSize(); // the container was hidden until now
+}
+
 function render() {
   if (!state) return;
   document.body.dataset.phase = state.phase;
@@ -65,6 +95,7 @@ function render() {
     const url = loc && mapsUrl(loc);
     $("maps").hidden = !url;
     if (url) $("maps").href = url;
+    updateMap(loc);
 
     const earlier = (state.history || []).slice(1);
     $("trail-card").hidden = earlier.length === 0;
@@ -120,6 +151,16 @@ function setMsg(text, kind) {
 
 $("in-pass").value = sessionStorage.getItem("pp") || "";
 
+// Bottom-sheet modal (native <dialog>: Esc closes it, focus stays inside it)
+const dlg = $("dlg");
+$("btn-open").addEventListener("click", () => {
+  setMsg("");
+  dlg.showModal();
+  $("in-place").focus();
+});
+$("btn-close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); }); // tap the dimmed backdrop
+
 $("btn-geo").addEventListener("click", () => {
   const status = $("geo-status");
   if (!navigator.geolocation) { status.textContent = "Location isn't available on this device."; return; }
@@ -152,10 +193,11 @@ $("update-form").addEventListener("submit", async (ev) => {
     });
     if (res.ok) {
       sessionStorage.setItem("pp", password);
-      setMsg("Updated.", "ok");
+      setMsg("");
       $("in-place").value = "";
       geo = null;
       $("geo-status").textContent = "";
+      dlg.close();
       await refresh();
     } else if (res.status === 403) {
       setMsg("Wrong password.", "err");

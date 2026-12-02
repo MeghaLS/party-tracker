@@ -4,39 +4,118 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Where's Megha?</title>
-  <meta name="theme-color" content="#ffe4e9">
+  <meta name="theme-color" content="#eef2ef">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-phase="loading">
-  <svg class="bunting" viewBox="0 0 600 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-    <path d="M-4 8 Q150 52 300 8 T604 8" fill="none" stroke="#4a1f2e" stroke-width="2.5"/>
-    <g stroke="#4a1f2e" stroke-width="2" stroke-linejoin="round">
-      <polygon points="31,18 59,21 45,48" fill="#d43a4b"/>
-      <polygon points="91,26 119,29 105,56" fill="#fffdfa"/>
-      <polygon points="136,28 164,28 150,57" fill="#2f6f55"/>
-      <polygon points="181,29 209,26 195,55" fill="#ff8fab"/>
-      <polygon points="241,21 269,18 255,46" fill="#f4b942"/>
-      <polygon points="331,18 359,21 345,48" fill="#2f6f55"/>
-      <polygon points="391,26 419,29 405,56" fill="#d43a4b"/>
-      <polygon points="436,28 464,28 450,57" fill="#fffdfa"/>
-      <polygon points="481,29 509,26 495,55" fill="#f4b942"/>
-      <polygon points="541,21 569,18 555,46" fill="#ff8fab"/>
-    </g>
-  </svg>
-
-  <div class="snow" aria-hidden="true"></div>
-
   <main class="wrap">
-    <header class="hero">
+    <header class="masthead">
       <h1>Where's Megha?</h1>
       <p class="tag">SantaCon birthday party, San Francisco</p>
     </header>
 
-    <section class="scene">
-      <div class="bubble" aria-live="polite">
+    <figure class="panel">
+      <svg class="art" viewBox="0 0 360 300" role="img" aria-label="Cartoon of Santa holding a pink balloon beside a birthday cake, under bunting">
+        <rect class="sky" width="360" height="300"/>
+        <circle class="orb" cx="312" cy="96" r="34"/>
+
+        <!-- bunting -->
+        <path d="M-4 6 Q90 26 180 6 T364 6" fill="none" stroke="#14213d" stroke-width="2"/>
+        <g>
+          <polygon points="17,11.7 39,11.7 28,31.7" fill="#e63946"/>
+          <polygon points="53,15.3 75,15.3 64,35.3" fill="#f4a636"/>
+          <polygon points="89,15.8 111,15.8 100,35.8" fill="#fbfcfa"/>
+          <polygon points="125,13.3 147,13.3 136,33.3" fill="#f4a3a8"/>
+          <polygon points="157,8.4 179,8.4 168,28.4" fill="#e63946"/>
+          <polygon points="197,11.7 219,11.7 208,31.7" fill="#f4a636"/>
+          <polygon points="233,15.3 255,15.3 244,35.3" fill="#fbfcfa"/>
+          <polygon points="269,15.8 291,15.8 280,35.8" fill="#f4a3a8"/>
+          <polygon points="305,13.3 327,13.3 316,33.3" fill="#e63946"/>
+          <polygon points="337,8.4 359,8.4 348,28.4" fill="#f4a636"/>
+        </g>
+
+        <!-- balloon -->
+        <g class="balloon">
+          <path d="M102 168 Q58 150 70 128" fill="none" stroke="#14213d" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="70" cy="92" rx="27" ry="34" fill="#f4a3a8"/>
+          <path d="M70 126 L63 136 L77 136Z" fill="#f4a3a8"/>
+          <ellipse cx="59" cy="78" rx="6" ry="12" fill="#fbfcfa" opacity=".6" transform="rotate(18 59 78)"/>
+        </g>
+
+        <!-- Santa -->
+        <g transform="translate(70 20)">
+          <!-- body -->
+          <path d="M58 262 C58 192 84 168 120 168 C156 168 182 192 182 262 Z" fill="#e63946"/>
+          <path d="M120 168 C156 168 182 192 182 262 L152 262 C152 204 142 178 120 168Z" fill="#c42b38"/>
+          <rect x="105" y="172" width="30" height="90" fill="#fbfcfa"/>
+          <rect x="58" y="216" width="124" height="15" fill="#14213d"/>
+          <rect x="107" y="212" width="26" height="23" rx="3" fill="#f4a636"/>
+          <rect x="114" y="219" width="12" height="9" rx="1.5" fill="#14213d"/>
+
+          <!-- arms -->
+          <path d="M72 194 L34 148" stroke="#e63946" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="32" cy="146" r="10" fill="#fbfcfa"/>
+          <path d="M168 194 L186 226" stroke="#c42b38" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="188" cy="230" r="10" fill="#fbfcfa"/>
+
+          <!-- long hair behind, neck, fur collar -->
+          <path d="M72 90 C58 130 60 170 80 190 L104 160 L136 160 L160 190 C180 170 182 130 168 90Z" fill="#6b3a2a"/>
+          <rect x="108" y="146" width="24" height="26" fill="#f6c9a8"/>
+          <ellipse cx="120" cy="172" rx="36" ry="10" fill="#fbfcfa"/>
+
+          <!-- head -->
+          <circle cx="120" cy="110" r="46" fill="#f6c9a8"/>
+          <circle cx="94" cy="122" r="8" fill="#f4a3a8" opacity=".75"/>
+          <circle cx="146" cy="122" r="8" fill="#f4a3a8" opacity=".75"/>
+
+          <!-- side locks framing the face, nose, smile -->
+          <path d="M74 100 C70 128 74 154 88 174 C96 150 94 124 90 104Z" fill="#6b3a2a"/>
+          <path d="M166 100 C170 128 166 154 152 174 C144 150 146 124 150 104Z" fill="#6b3a2a"/>
+          <circle cx="120" cy="120" r="3.5" fill="#e8a98a"/>
+          <path d="M108 132 Q120 144 132 132" fill="none" stroke="#e63946" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- eyes -->
+          <g class="eyes-open">
+            <circle cx="104" cy="104" r="5" fill="#14213d"/>
+            <circle cx="136" cy="104" r="5" fill="#14213d"/>
+            <path d="M98 100 L94 96 M142 100 L146 96" stroke="#14213d" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <g class="eyes-closed" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round">
+            <path d="M97 104 Q104 111 111 104"/>
+            <path d="M129 104 Q136 111 143 104"/>
+          </g>
+
+          <!-- hat -->
+          <path d="M72 84 C70 44 104 22 140 26 C164 29 178 46 186 68 L170 84 Z" fill="#e63946"/>
+          <path d="M140 26 C164 29 178 46 186 68 L170 84 L150 84 C158 60 154 38 140 26Z" fill="#c42b38"/>
+          <rect x="66" y="76" width="108" height="24" rx="12" fill="#fbfcfa"/>
+          <circle cx="188" cy="72" r="11" fill="#fbfcfa"/>
+        </g>
+
+        <!-- Zzz while asleep -->
+        <g class="zzz" font-family="Alfa Slab One, serif" fill="#fbfcfa">
+          <text x="246" y="76" font-size="16">z</text>
+          <text x="258" y="60" font-size="24">Z</text>
+        </g>
+
+        <!-- snow hills (cover Santa below the belt) -->
+        <path class="hill-back" d="M0 268 Q70 246 150 262 T360 252 L360 300 L0 300Z"/>
+        <path class="hill-front" d="M0 282 Q120 258 230 276 T360 270 L360 300 L0 300Z"/>
+
+        <!-- cake -->
+        <g>
+          <rect x="282" y="248" width="56" height="30" rx="4" fill="#f4a3a8"/>
+          <rect x="282" y="248" width="56" height="9" rx="4" fill="#fbfcfa"/>
+          <rect x="307" y="228" width="6" height="20" fill="#e63946"/>
+          <path class="flame" d="M310 214 Q316 221 310 228 Q304 221 310 214Z" fill="#f4a636"/>
+        </g>
+      </svg>
+
+      <figcaption class="caption" aria-live="polite">
         <div id="view-before" hidden>
           <h2>Santa's napping</h2>
           <p>Wakes up Dec 12 at 3:00 PM PT</p>
@@ -59,104 +138,45 @@
           <h2>Can't reach the server</h2>
           <p>Check your connection. Retrying every few seconds.</p>
         </div>
-      </div>
-
-      <svg class="santa" viewBox="0 0 330 260" role="img" aria-label="A cartoon Santa holding a pink balloon, next to a birthday cake">
-        <!-- balloon (swings from the hand) -->
-        <g class="balloon">
-          <path d="M72 146 Q48 120 58 90" fill="none" stroke="#4a1f2e" stroke-width="2.5" stroke-linecap="round"/>
-          <ellipse cx="58" cy="52" rx="27" ry="33" fill="#ff8fab" stroke="#4a1f2e" stroke-width="3"/>
-          <ellipse cx="48" cy="40" rx="6" ry="10" fill="#fffdfa" opacity=".75" transform="rotate(20 48 40)"/>
-          <polygon points="58,85 52,94 64,94" fill="#ff8fab" stroke="#4a1f2e" stroke-width="3" stroke-linejoin="round"/>
-        </g>
-
-        <!-- cake -->
-        <g class="cake">
-          <ellipse cx="275" cy="251" rx="36" ry="5" fill="#4a1f2e" opacity=".15"/>
-          <rect x="248" y="222" width="54" height="28" rx="7" fill="#ff8fab" stroke="#4a1f2e" stroke-width="3"/>
-          <path d="M248 228 Q248 217 259 218 Q263 213 270 218 Q278 211 286 218 Q302 216 302 228 Q296 235 292 228 Q288 237 282 228 Q276 237 270 228 Q264 237 258 228 Q252 235 248 228Z" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3" stroke-linejoin="round"/>
-          <rect x="273" y="199" width="6" height="19" rx="2" fill="#2f6f55" stroke="#4a1f2e" stroke-width="2.5"/>
-          <path class="flame" d="M276 185 Q282 192 276 199 Q270 192 276 185Z" fill="#f4b942" stroke="#4a1f2e" stroke-width="2.5" stroke-linejoin="round"/>
-        </g>
-
-        <g transform="translate(40 0)">
-          <!-- body -->
-          <path d="M58 262 C58 192 84 168 120 168 C156 168 182 192 182 262 Z" fill="#d43a4b" stroke="#4a1f2e" stroke-width="3"/>
-          <path d="M112 170 L112 262 M128 170 L128 262" stroke="#fffdfa" stroke-width="0"/>
-          <rect x="105" y="172" width="30" height="90" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3"/>
-          <rect x="58" y="216" width="124" height="15" fill="#4a1f2e"/>
-          <rect x="107" y="212" width="26" height="23" rx="5" fill="#f4b942" stroke="#4a1f2e" stroke-width="3"/>
-          <rect x="114" y="219" width="12" height="9" rx="2" fill="#4a1f2e"/>
-
-          <!-- arms -->
-          <path d="M72 194 L34 148" stroke="#4a1f2e" stroke-width="22" stroke-linecap="round"/>
-          <path d="M72 194 L34 148" stroke="#d43a4b" stroke-width="16" stroke-linecap="round"/>
-          <circle cx="32" cy="146" r="10" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3"/>
-          <path d="M168 194 L186 226" stroke="#4a1f2e" stroke-width="22" stroke-linecap="round"/>
-          <path d="M168 194 L186 226" stroke="#d43a4b" stroke-width="16" stroke-linecap="round"/>
-          <circle cx="188" cy="230" r="10" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3"/>
-
-          <!-- head -->
-          <circle cx="120" cy="110" r="46" fill="#ffd9c2" stroke="#4a1f2e" stroke-width="3"/>
-          <circle cx="94" cy="122" r="8" fill="#ff8fab" opacity=".7"/>
-          <circle cx="146" cy="122" r="8" fill="#ff8fab" opacity=".7"/>
-
-          <!-- beard -->
-          <path d="M75 112 C68 164 94 186 120 186 C146 186 172 164 165 112 C150 126 136 124 120 124 C104 124 90 126 75 112Z" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M96 128 C96 118 114 118 120 128 C126 118 144 118 144 128 C144 138 128 138 120 132 C112 138 96 138 96 128Z" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="120" cy="118" r="7" fill="#ff8fab" stroke="#4a1f2e" stroke-width="3"/>
-          <path d="M112 146 Q120 158 128 146 Z" fill="#d43a4b" stroke="#4a1f2e" stroke-width="2.5" stroke-linejoin="round"/>
-
-          <!-- eyes -->
-          <g class="eyes-open">
-            <circle cx="104" cy="104" r="5" fill="#4a1f2e"/>
-            <circle cx="136" cy="104" r="5" fill="#4a1f2e"/>
-            <circle cx="105.8" cy="102" r="1.6" fill="#fffdfa"/>
-            <circle cx="137.8" cy="102" r="1.6" fill="#fffdfa"/>
-          </g>
-          <g class="eyes-closed" fill="none" stroke="#4a1f2e" stroke-width="3" stroke-linecap="round">
-            <path d="M97 104 Q104 111 111 104"/>
-            <path d="M129 104 Q136 111 143 104"/>
-          </g>
-
-          <!-- hat -->
-          <path d="M72 84 C70 44 104 22 140 26 C164 29 178 46 186 68 L170 84 Z" fill="#d43a4b" stroke="#4a1f2e" stroke-width="3" stroke-linejoin="round"/>
-          <rect x="66" y="76" width="108" height="24" rx="12" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3"/>
-          <circle cx="188" cy="72" r="11" fill="#fffdfa" stroke="#4a1f2e" stroke-width="3"/>
-        </g>
-
-        <!-- Zzz, only while asleep -->
-        <g class="zzz" font-family="Chewy, sans-serif" fill="#4a1f2e">
-          <text x="236" y="46" font-size="20">z</text>
-          <text x="252" y="26" font-size="28">Z</text>
-        </g>
-      </svg>
-    </section>
+      </figcaption>
+    </figure>
 
     <section id="awake-extras" hidden>
+      <div id="map-wrap" class="map-wrap" hidden>
+        <div id="map" role="region" aria-label="Map showing where Megha is"></div>
+      </div>
+
       <div id="trail-card" class="trail" hidden>
         <h3>Earlier stops</h3>
         <ol id="trail"></ol>
       </div>
 
-      <details class="update" id="update-card">
-        <summary>Update location</summary>
-        <form id="update-form" autocomplete="off">
-          <label>Where is the party now?
-            <input id="in-place" type="text" maxlength="120" placeholder="Rooftop bar, 5th floor" required>
-          </label>
-          <label>Password
-            <input id="in-pass" type="password" autocomplete="off" required>
-          </label>
-          <button type="button" id="btn-geo" class="ghost">Add my GPS pin (optional)</button>
-          <p class="meta" id="geo-status"></p>
-          <button type="submit" id="btn-save">Update</button>
-          <p class="msg" id="msg" role="status"></p>
-        </form>
-      </details>
+      <button type="button" id="btn-open" class="open-update">Update location</button>
     </section>
   </main>
 
+  <dialog id="dlg" class="sheet" aria-labelledby="dlg-title">
+    <div class="sheet-head">
+      <h3 id="dlg-title">Update location</h3>
+      <button type="button" id="btn-close" class="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <form id="update-form" autocomplete="off">
+      <button type="button" id="btn-geo" class="geo">Use my current location</button>
+      <p class="meta" id="geo-status"></p>
+      <label>Place name
+        <input id="in-place" type="text" maxlength="120" placeholder="Rooftop bar, 5th floor" required>
+      </label>
+      <label>Password
+        <input id="in-pass" type="password" autocomplete="off" required>
+      </label>
+      <button type="submit" id="btn-save">Update</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
