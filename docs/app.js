@@ -14,6 +14,22 @@ let skew = 0;          // serverNow - clientNow, so countdown follows the server
 let geo = null;        // {lat, lng} if the user opted in
 
 // ---------- decoration ----------
+// Birthday doodles drifting down the page like snow (CSS does the motion).
+(function spawnBg() {
+  const bg = $("bg");
+  const kinds = ["b-cake", "b-santa", "b-cupcake", "b-santa", "b-cake", "b-cupcake"];
+  const N = 18;
+  for (let i = 0; i < N; i++) {
+    const el = document.createElement("span");
+    const size = 30 + Math.random() * 30;
+    const dur = 16 + Math.random() * 14;
+    el.style.cssText =
+      `left:${(i / N) * 100 + Math.random() * (100 / N)}%;width:${size}px;height:${size}px;` +
+      `--dur:${dur}s;--delay:${-Math.random() * dur}s;--y:${Math.random() * 100}vh;--sway:${12 + Math.random() * 22}px;`;
+    el.innerHTML = `<svg viewBox="0 0 64 64" width="100%" height="100%"><use href="#${kinds[i % kinds.length]}"/></svg>`;
+    bg.appendChild(el);
+  }
+})();
 
 // ---------- rendering ----------
 function show(view) {

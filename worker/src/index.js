@@ -3,6 +3,13 @@
 
 const WAKE_AT = Date.parse("2026-12-12T15:00:00-08:00"); // 3:00pm PT
 const SLEEP_AT = Date.parse("2026-12-12T23:00:00-08:00"); // 11:00pm PT
+
+// Temporary prod test: `wrangler deploy --var TEST_WAKE_AT:<ISO>` wakes the site early.
+// A plain `wrangler deploy` (no --var) restores the real window.
+function windowFor(env) {
+  const w = env.TEST_WAKE_AT ? Date.parse(env.TEST_WAKE_AT) : NaN;
+  return { wake: Number.isFinite(w) ? w : WAKE_AT, sleep: SLEEP_AT };
+}
 const MAX_PLACE_LEN = 120;
 const MAX_HISTORY = 6;
 const MAX_FAILS = 8; // failed password attempts per IP per 10 min
@@ -17,9 +24,9 @@ function nowMs(request, env) {
   return Date.now();
 }
 
-function phaseAt(t) {
-  if (t < WAKE_AT) return "sleeping-before";
-  if (t >= SLEEP_AT) return "sleeping-after";
+function phaseAt(t, win) {
+  if (t < win.wake) return "sleeping-before";
+  if (t >= win.sleep) return "sleeping-after";
   return "awake";
 }
 
@@ -73,8 +80,8 @@ async function readState(env) {
 
 // Only entries stamped inside the awake window are ever served, so test data
 // written earlier can't show up at 3pm.
-function inWindow(entry) {
-  return entry && entry.updatedAt >= WAKE_AT && entry.updatedAt < SLEEP_AT;
+function inWindow(entry, win) {
+  return entry && entry.updatedAt >= win.wake && entry.updatedAt < win.sleep;
 }
 
 function validCoord(n, min, max) {
@@ -90,14 +97,15 @@ export default {
     }
 
     const t = nowMs(request, env);
-    const phase = phaseAt(t);
+    const win = windowFor(env);
+    const phase = phaseAt(t, win);
 
     if (url.pathname === "/state" && request.method === "GET") {
-      const base = { phase, now: t, wakeAt: WAKE_AT, sleepAt: SLEEP_AT };
+      const base = { phase, now: t, wakeAt: win.wake, sleepAt: win.sleep };
       if (phase !== "awake") return json({ ...base, location: null, history: [] }, 200, request, env);
       const s = await readState(env);
-      const current = inWindow(s.current) ? s.current : null;
-      const history = s.history.filter(inWindow);
+      const current = inWindow(s.current, win) ? s.current : null;
+      const history = s.history.filter((e) => inWindow(e, win));
       return json({ ...base, location: current, history }, 200, request, env);
     }
 
@@ -133,7 +141,7 @@ export default {
       }
 
       const s = await readState(env);
-      const history = [entry, ...s.history.filter(inWindow)].slice(0, MAX_HISTORY);
+      const history = [entry, ...s.history.filter((e) => inWindow(e, win))].slice(0, MAX_HISTORY);
       await env.PARTY_KV.put("state", JSON.stringify({ current: entry, history }));
       return json({ ok: true, location: entry }, 200, request, env);
     }

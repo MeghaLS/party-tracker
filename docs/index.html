@@ -12,6 +12,37 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-phase="loading">
+  <!-- falling birthday doodles (filled in by app.js) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="b-cake" viewBox="0 0 64 64">
+        <rect x="30" y="8" width="4" height="12" fill="#e63946"/>
+        <path d="M32 0 Q36 5 32 9 Q28 5 32 0Z" fill="#f4a636"/>
+        <rect x="14" y="20" width="36" height="16" rx="4" fill="#f4a3a8"/>
+        <path d="M14 26 Q20 33 26 26 T38 26 T50 26 L50 22 Q50 20 48 20 L16 20 Q14 20 14 22Z" fill="#fbfcfa"/>
+        <rect x="6" y="36" width="52" height="20" rx="4" fill="#1f7a80"/>
+        <path d="M6 43 Q13 51 20 43 T34 43 T48 43 T58 43 L58 40 Q58 36 54 36 L10 36 Q6 36 6 40Z" fill="#fbfcfa"/>
+      </symbol>
+      <symbol id="b-cupcake" viewBox="0 0 64 64">
+        <path d="M14 34 L50 34 L44 58 L20 58Z" fill="#e63946"/>
+        <path d="M22 34 L25 58 M32 34 L32 58 M42 34 L39 58" stroke="#c42b38" stroke-width="3"/>
+        <path d="M12 36 Q8 24 20 22 Q18 12 32 10 Q46 12 44 22 Q56 24 52 36Z" fill="#f4a3a8"/>
+        <circle cx="32" cy="8" r="5" fill="#e63946"/>
+      </symbol>
+      <symbol id="b-santa" viewBox="0 0 64 64">
+        <path d="M12 30 C8 46 14 58 20 60 L44 60 C50 58 56 46 52 30Z" fill="#6b3a2a"/>
+        <circle cx="32" cy="36" r="15" fill="#f6c9a8"/>
+        <circle cx="26" cy="37" r="2" fill="#14213d"/>
+        <circle cx="38" cy="37" r="2" fill="#14213d"/>
+        <path d="M27 43 Q32 48 37 43" fill="none" stroke="#e63946" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M15 28 C14 12 26 4 38 6 C46 8 48 16 52 24 L47 29 L15 29Z" fill="#e63946"/>
+        <rect x="12" y="25" width="40" height="8" rx="4" fill="#fbfcfa"/>
+        <circle cx="53" cy="22" r="5" fill="#fbfcfa"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="bg" id="bg" aria-hidden="true"></div>
+
   <main class="wrap">
     <header class="masthead">
       <h1>Where's Megha?</h1>

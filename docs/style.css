@@ -152,8 +152,27 @@ button:disabled { opacity: .6; cursor: wait; }
 .msg.ok { color: var(--teal); }
 form .meta { margin: -6px 0 0; }
 
+/* ---------- falling birthday doodles ---------- */
+.bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.bg span {
+  position: absolute; top: 0; display: block; opacity: .3;
+  animation: fall var(--dur) linear var(--delay) infinite;
+}
+.bg svg { display: block; animation: drift 5s ease-in-out infinite alternate; }
+@keyframes fall {
+  from { transform: translateY(-80px); }
+  to { transform: translateY(calc(100vh + 80px)); }
+}
+@keyframes drift {
+  from { transform: translateX(calc(var(--sway) * -1)) rotate(-12deg); }
+  to { transform: translateX(var(--sway)) rotate(12deg); }
+}
+.wrap { position: relative; z-index: 1; }
+
 [hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .balloon { animation: none; }
+  .bg span { animation: none; transform: translateY(var(--y)); }
+  .bg svg { animation: none; }
 }
